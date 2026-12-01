@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>VSD Law Office — Home</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+  :root{
+    --navy:#0f1f33;
+    --navy-dark:#0a1522;
+    --gold:#b8862e;
+    --gold-light:#d4a548;
+    --cream:#f7f4ee;
+    --ink:#1b1b1b;
+    --muted:#5c5c5c;
+  }
+  body{margin:0;font-family:Georgia,'Times New Roman',serif;background:var(--cream);color:var(--ink);perspective:1400px}
+  a{color:inherit;text-decoration:none}
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease, transform .7s ease}
+  .reveal.visible{opacity:1;transform:translateY(0)}
+  .tilt-in{opacity:0;transform:perspective(1200px) rotateX(38deg) translateY(55px);transform-origin:center bottom;transition:opacity .9s cubic-bezier(.16,.84,.44,1),transform .9s cubic-bezier(.16,.84,.44,1)}
+  .tilt-in.visible{opacity:1;transform:perspective(1200px) rotateX(0) translateY(0)}
+  .tilt-card{transition:transform .25s ease,box-shadow .25s ease;will-change:transform;transform-style:preserve-3d}
+  .r1{transition-delay:.05s}
+  .r2{transition-delay:.18s}
+  .r3{transition-delay:.31s}
+  #heroHeadline{transition:opacity .5s ease}
+  .quote-slide{display:none}
+  .quote-slide.active{display:block;animation:fadeIn .6s ease}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  .parallax-layer{position:absolute;pointer-events:none;will-change:transform}
+  ::selection{background:var(--gold-light);color:var(--navy-dark)}
+</style>
+</helmet>
+<div style="width:100%;min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden">
+
+  <header style="position:sticky;top:0;z-index:10;background:var(--navy);display:flex;align-items:center;justify-content:space-between;padding:18px clamp(20px,5vw,72px);flex-wrap:wrap;gap:16px">
+    <div style="display:flex;align-items:center;gap:14px">
+      <div style="width:48px;height:48px;flex:none;border-radius:50%;background:linear-gradient(135deg,var(--gold-light),var(--gold));display:flex;align-items:center;justify-content:center;font-weight:700;font-size:19px;color:var(--navy-dark);letter-spacing:1px">VSD</div>
+      <div>
+        <div style="color:#fff;font-size:20px;letter-spacing:.5px">VSD Law Office</div>
+        <div style="color:var(--gold-light);font-size:11px;letter-spacing:2px;text-transform:uppercase">Advocates &amp; Counsel</div>
+      </div>
+    </div>
+    <nav style="display:flex;gap:28px;font-size:14px;letter-spacing:.5px;flex-wrap:wrap">
+      <a href="#home" style="color:#e8e3d8">Home</a>
+      <a href="#practice" style="color:#e8e3d8">Practice Areas</a>
+      <a href="#about" style="color:#e8e3d8">About</a>
+      <a href="#contact" style="color:#e8e3d8">Contact</a>
+    </nav>
+  </header>
+
+  <section id="home" style="position:relative;overflow:hidden;background:linear-gradient(160deg,var(--navy-dark),var(--navy));padding:clamp(60px,10vw,120px) clamp(20px,6vw,80px);display:flex;flex-direction:column;align-items:flex-start;gap:20px">
+    <div class="parallax-layer" data-speed="0.15" style="top:-140px;right:-120px;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,rgba(212,165,72,.34),transparent 70%)"></div>
+    <div class="parallax-layer" data-speed="0.3" style="top:110px;right:130px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(212,165,72,.26),transparent 70%)"></div>
+    <div class="parallax-layer" data-speed="0.08" style="bottom:-160px;left:-100px;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.08),transparent 70%)"></div>
+    <div style="position:relative;color:var(--gold-light);font-size:13px;letter-spacing:3px;text-transform:uppercase">Trusted Legal Counsel</div>
+    <h1 id="heroHeadline" style="position:relative;color:#fff;font-size:clamp(32px,5vw,56px);line-height:1.15;margin:0;max-width:760px">Justice, Advocated<br>With Integrity.</h1>
+    <p style="position:relative;color:#c7cedb;font-size:17px;max-width:560px;line-height:1.7">VSD Law Office brings decades of combined experience in Civil, Criminal and Family law — guiding clients through their most consequential moments with clarity and resolve.</p>
+    <a href="#contact" style="position:relative;margin-top:12px;background:var(--gold);color:var(--navy-dark);padding:14px 32px;border-radius:2px;font-size:14px;letter-spacing:1px;text-transform:uppercase;font-weight:600;display:inline-block">Book a Consultation</a>
+  </section>
+
+  <section style="background:var(--navy-dark);padding:18px clamp(20px,6vw,80px);display:flex;gap:14px;flex-wrap:wrap;justify-content:center">
+    <div style="color:var(--gold-light);font-size:11px;letter-spacing:2px;text-transform:uppercase;padding:8px 14px;border:1px solid rgba(212,165,72,.35);border-radius:999px">Bar Council Enrolled</div>
+    <div style="color:var(--gold-light);font-size:11px;letter-spacing:2px;text-transform:uppercase;padding:8px 14px;border:1px solid rgba(212,165,72,.35);border-radius:999px">AV Preeminent Rated</div>
+    <div style="color:var(--gold-light);font-size:11px;letter-spacing:2px;text-transform:uppercase;padding:8px 14px;border:1px solid rgba(212,165,72,.35);border-radius:999px">Client Choice Award</div>
+    <div style="color:var(--gold-light);font-size:11px;letter-spacing:2px;text-transform:uppercase;padding:8px 14px;border:1px solid rgba(212,165,72,.35);border-radius:999px">24/7 Case Intake</div>
+  </section>
+
+  <section class="tilt-in" style="background:var(--cream);padding:clamp(40px,6vw,64px) clamp(20px,6vw,80px);display:grid;grid-template-columns:repeat(4,minmax(140px,1fr));gap:24px;text-align:center">
+    <div>
+      <div class="counter" data-target="15" data-suffix="+" style="color:var(--navy);font-size:clamp(28px,4vw,40px);font-weight:700">0</div>
+      <div style="color:var(--muted);font-size:13px;letter-spacing:1px;text-transform:uppercase;margin-top:6px">Years of Practice</div>
+    </div>
+    <div>
+      <div class="counter" data-target="500" data-suffix="+" style="color:var(--navy);font-size:clamp(28px,4vw,40px);font-weight:700">0</div>
+      <div style="color:var(--muted);font-size:13px;letter-spacing:1px;text-transform:uppercase;margin-top:6px">Cases Resolved</div>
+    </div>
+    <div>
+      <div class="counter" data-target="98" data-suffix="%" style="color:var(--navy);font-size:clamp(28px,4vw,40px);font-weight:700">0</div>
+      <div style="color:var(--muted);font-size:13px;letter-spacing:1px;text-transform:uppercase;margin-top:6px">Client Satisfaction</div>
+    </div>
+    <div>
+      <div class="counter" data-target="24" data-suffix="/7" style="color:var(--navy);font-size:clamp(28px,4vw,40px);font-weight:700">0</div>
+      <div style="color:var(--muted);font-size:13px;letter-spacing:1px;text-transform:uppercase;margin-top:6px">Case Intake</div>
+    </div>
+  </section>
+
+  <section id="practice" style="padding:clamp(60px,8vw,100px) clamp(20px,6vw,80px);display:flex;flex-direction:column;gap:40px">
+    <div class="reveal" style="text-align:center;max-width:640px;margin:0 auto">
+      <div style="color:var(--gold);font-size:13px;letter-spacing:3px;text-transform:uppercase">What We Do</div>
+      <h2 style="font-size:clamp(26px,3.5vw,38px);margin:10px 0 0">Practice Areas</h2>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,minmax(240px,1fr));gap:28px">
+      <div class="tilt-in tilt-card r1" style="background:#fff;border-top:4px solid var(--gold);padding:36px 28px;box-shadow:0 10px 30px rgba(15,31,51,.08)">
+        <div style="width:44px;height:44px;border-radius:50%;background:var(--navy);color:var(--gold-light);display:flex;align-items:center;justify-content:center;font-size:17px;margin-bottom:18px">C</div>
+        <h3 style="margin:0 0 10px;font-size:20px">Civil Law</h3>
+        <p style="color:var(--muted);font-size:15px;line-height:1.7;margin:0">Property disputes, contracts, recovery suits and civil litigation handled with precision and a clear strategic path.</p>
+      </div>
+      <div class="tilt-in tilt-card r2" style="background:#fff;border-top:4px solid var(--gold);padding:36px 28px;box-shadow:0 10px 30px rgba(15,31,51,.08)">
+        <div style="width:44px;height:44px;border-radius:50%;background:var(--navy);color:var(--gold-light);display:flex;align-items:center;justify-content:center;font-size:17px;margin-bottom:18px">Cr</div>
+        <h3 style="margin:0 0 10px;font-size:20px">Criminal Law</h3>
+        <p style="color:var(--muted);font-size:15px;line-height:1.7;margin:0">Defense representation across trial courts, bail matters and appeals — protecting your rights at every stage.</p>
+      </div>
+      <div class="tilt-in tilt-card r3" style="background:#fff;border-top:4px solid var(--gold);padding:36px 28px;box-shadow:0 10px 30px rgba(15,31,51,.08)">
+        <div style="width:44px;height:44px;border-radius:50%;background:var(--navy);color:var(--gold-light);display:flex;align-items:center;justify-content:center;font-size:17px;margin-bottom:18px">F</div>
+        <h3 style="margin:0 0 10px;font-size:20px">Family Law</h3>
+        <p style="color:var(--muted);font-size:15px;line-height:1.7;margin:0">Divorce, custody, maintenance and mediation handled with sensitivity, discretion and a focus on resolution.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="reveal" style="position:relative;overflow:hidden;background:var(--navy);padding:clamp(60px,8vw,100px) clamp(20px,6vw,80px);display:flex;gap:48px;flex-wrap:wrap;align-items:center">
+    <div class="parallax-layer" data-speed="0.12" style="top:-100px;right:-80px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(212,165,72,.18),transparent 70%)"></div>
+    <div style="position:relative;flex:1 1 320px;min-width:0">
+      <div style="color:var(--gold-light);font-size:13px;letter-spacing:3px;text-transform:uppercase">About Us</div>
+      <h2 style="color:#fff;font-size:clamp(24px,3vw,34px);margin:10px 0 18px">Counsel Built on Trust</h2>
+      <p style="color:#c7cedb;font-size:15px;line-height:1.8">For over a decade, VSD Law Office has represented individuals and families with discretion, diligence and a commitment to favorable outcomes — one case, one client, at a time.</p>
+    </div>
+    <div class="tilt-card" style="position:relative;flex:1 1 260px;display:grid;grid-template-columns:repeat(2,1fr);gap:20px">
+      <div style="background:rgba(255,255,255,.06);padding:24px;border-radius:4px">
+        <div style="color:var(--gold-light);font-size:28px;font-weight:700">15+</div>
+        <div style="color:#c7cedb;font-size:13px">Years of Practice</div>
+      </div>
+      <div style="background:rgba(255,255,255,.06);padding:24px;border-radius:4px">
+        <div style="color:var(--gold-light);font-size:28px;font-weight:700">500+</div>
+        <div style="color:#c7cedb;font-size:13px">Cases Resolved</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tilt-in" style="background:var(--cream);padding:clamp(50px,7vw,80px) clamp(20px,6vw,80px);text-align:center">
+    <div style="color:var(--gold);font-size:13px;letter-spacing:3px;text-transform:uppercase">Testimonials</div>
+    <h2 style="font-size:clamp(24px,3vw,32px);margin:10px 0 26px">What Clients Say</h2>
+    <div style="max-width:620px;margin:0 auto;min-height:120px">
+      <div class="quote-slide active">
+        <p style="font-style:italic;color:var(--ink);font-size:17px;line-height:1.7">"VSD Law Office guided us through a difficult family matter with patience and real clarity. We always knew where we stood."</p>
+        <div style="color:var(--gold);font-size:13px;letter-spacing:1px;margin-top:10px">— Family Law Client</div>
+      </div>
+      <div class="quote-slide">
+        <p style="font-style:italic;color:var(--ink);font-size:17px;line-height:1.7">"Professional, thorough and always reachable. They fought our civil case like it was their own."</p>
+        <div style="color:var(--gold);font-size:13px;letter-spacing:1px;margin-top:10px">— Civil Litigation Client</div>
+      </div>
+      <div class="quote-slide">
+        <p style="font-style:italic;color:var(--ink);font-size:17px;line-height:1.7">"I felt protected from day one. Their criminal defense team was sharp, calm, and relentless."</p>
+        <div style="color:var(--gold);font-size:13px;letter-spacing:1px;margin-top:10px">— Criminal Defense Client</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="reveal" style="padding:clamp(60px,8vw,100px) clamp(20px,6vw,80px);text-align:center">
+    <div style="color:var(--gold);font-size:13px;letter-spacing:3px;text-transform:uppercase">Get In Touch</div>
+    <h2 style="font-size:clamp(24px,3vw,34px);margin:10px 0 18px">Schedule a Consultation</h2>
+    <p style="color:var(--muted);max-width:480px;margin:0 auto 24px">Reach out to discuss your case with one of our advocates.</p>
+    <a href="#" style="display:inline-block;background:var(--navy);color:#fff;padding:14px 32px;border-radius:2px;font-size:14px;letter-spacing:1px;text-transform:uppercase">Contact Us</a>
+  </section>
+
+  <footer style="background:var(--navy-dark);color:#9aa4b5;padding:24px clamp(20px,6vw,80px);text-align:center;font-size:13px">
+    © 2026 VSD Law Office. All rights reserved.
+  </footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":900}}'>
+class Component extends DCLogic {
+  componentDidMount() {
+    const parallaxLayers = document.querySelectorAll('.parallax-layer');
+    let ticking = false;
+    const updateParallax = () => {
+      const y = window.scrollY || window.pageYOffset || 0;
+      parallaxLayers.forEach((layer) => {
+        const speed = parseFloat(layer.getAttribute('data-speed')) || 0.1;
+        layer.style.transform = 'translateY(' + (y * speed) + 'px)';
+      });
+      ticking = false;
+    };
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        requestAnimationFrame(updateParallax);
+        ticking = true;
+      }
+    }, { passive: true });
+    updateParallax();
+
+    const reveals = document.querySelectorAll('.reveal, .tilt-in');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    reveals.forEach((el) => io.observe(el));
+
+    document.querySelectorAll('.tilt-card').forEach((card) => {
+      card.addEventListener('mousemove', (ev) => {
+        const r = card.getBoundingClientRect();
+        const x = (ev.clientX - r.left) / r.width - 0.5;
+        const y = (ev.clientY - r.top) / r.height - 0.5;
+        card.style.transform = 'perspective(900px) rotateY(' + (x * 20) + 'deg) rotateX(' + (-y * 20) + 'deg) translateY(-10px) scale(1.02)';
+        card.style.boxShadow = '0 30px 50px rgba(15,31,51,.22)';
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+        card.style.boxShadow = '';
+      });
+    });
+
+    document.querySelectorAll('.counter').forEach((el) => {
+      const target = parseInt(el.getAttribute('data-target'), 10) || 0;
+      const suffix = el.getAttribute('data-suffix') || '';
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            let cur = 0;
+            const step = Math.max(1, Math.ceil(target / 50));
+            const timer = setInterval(() => {
+              cur += step;
+              if (cur >= target) { cur = target; clearInterval(timer); }
+              el.textContent = cur + suffix;
+            }, 25);
+            obs.unobserve(el);
+          }
+        });
+      }, { threshold: 0.4 });
+      obs.observe(el);
+    });
+
+    const headlineEl = document.getElementById('heroHeadline');
+    const headlines = [
+      'Justice, Advocated<br>With Integrity.',
+      'Standing By You,<br>Every Step of the Way.',
+      'Results That Speak.<br>Counsel You Trust.'
+    ];
+    if (headlineEl) {
+      let hi = 0;
+      setInterval(() => {
+        headlineEl.style.opacity = '0';
+        setTimeout(() => {
+          hi = (hi + 1) % headlines.length;
+          headlineEl.innerHTML = headlines[hi];
+          headlineEl.style.opacity = '1';
+        }, 500);
+      }, 3800);
+    }
+
+    const quotes = document.querySelectorAll('.quote-slide');
+    if (quotes.length) {
+      let qi = 0;
+      setInterval(() => {
+        quotes[qi].classList.remove('active');
+        qi = (qi + 1) % quotes.length;
+        quotes[qi].classList.add('active');
+      }, 4500);
+    }
+  }
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>
