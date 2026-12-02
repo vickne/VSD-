@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VSD Law Office — Advocates &amp; Legal Counsel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f3eee0; --surface:#ffffff; --ink:#141b27; --muted:#5c6677;
+    --brass:#a9793b; --brass-light:#c89a53; --line:rgba(20,27,39,0.14);
+    --on-brass:#0f1622; color-scheme:light;
+    --serif:'Fraunces',Georgia,'Times New Roman',serif;
+    --sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --bg:#0f1622; --surface:#161f2f; --ink:#f1ece0; --muted:#9aa3b2;
+      --brass:#c9a227; --brass-light:#e0bf55; --line:rgba(241,236,224,0.14);
+      --on-brass:#0f1622; color-scheme:dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0f1622; --surface:#161f2f; --ink:#f1ece0; --muted:#9aa3b2;
+    --brass:#c9a227; --brass-light:#e0bf55; --line:rgba(241,236,224,0.14);
+    --on-brass:#0f1622; color-scheme:dark;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;scroll-padding-top:calc(72px + env(safe-area-inset-top,0px));}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+    padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;}
+  body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);
+    z-index:30;background:var(--surface);}
+  img,svg{max-width:100%;}
+  a{color:inherit;}
+  :focus-visible{outline:2px solid var(--brass);outline-offset:3px;}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}}
+
+  .wrap{max-width:1120px;margin:0 auto;padding:0 28px;}
+  .rule{height:1px;background:var(--line);border:none;}
+
+  header.site{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;
+    background:var(--surface);border-bottom:1px solid var(--line);}
+  .header-row{display:flex;align-items:center;justify-content:space-between;padding:16px 28px;max-width:1120px;margin:0 auto;}
+  .brand{display:flex;align-items:center;gap:12px;}
+  .seal{width:42px;height:42px;border-radius:50%;border:1.5px solid var(--brass);
+    display:flex;align-items:center;justify-content:center;font-family:var(--serif);
+    font-weight:600;font-size:15px;letter-spacing:0.5px;color:var(--brass);flex:none;}
+  .brand-name{font-family:var(--serif);font-size:19px;letter-spacing:0.2px;}
+  .brand-name .sub{display:block;font-family:var(--sans);font-size:11px;color:var(--muted);letter-spacing:1px;}
+  nav.links{display:flex;gap:30px;font-size:14.5px;}
+  nav.links a{text-decoration:none;border-bottom:1px solid transparent;padding-bottom:3px;}
+  nav.links a:hover{border-color:var(--brass);}
+  .burger{display:none;background:none;border:1px solid var(--line);border-radius:4px;
+    width:40px;height:40px;cursor:pointer;color:var(--ink);font-size:18px;}
+  .mobile-menu{display:none;flex-direction:column;gap:2px;border-top:1px solid var(--line);}
+  .mobile-menu a{padding:14px 28px;text-decoration:none;border-bottom:1px solid var(--line);}
+  @media (max-width:800px){
+    nav.links{display:none;}
+    .burger{display:block;}
+    .mobile-menu.open{display:flex;}
+  }
+
+  .reveal{opacity:0;transition:opacity 0.9s ease;}
+  .reveal.is-visible{opacity:1;}
+
+  .hero{padding:96px 0 90px;}
+  .hero-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:center;}
+  @media (max-width:860px){.hero-grid{grid-template-columns:1fr;}}
+  .kicker{font-size:14px;color:var(--brass);margin:0 0 18px;font-weight:500;}
+  h1.display{font-family:var(--serif);font-weight:600;font-size:clamp(34px,5vw,54px);
+    line-height:1.12;letter-spacing:-0.5px;margin:0 0 22px;max-width:14ch;}
+  .lede{font-size:17px;line-height:1.65;color:var(--muted);max-width:46ch;margin:0 0 34px;}
+  .cta-row{display:flex;gap:16px;flex-wrap:wrap;}
+  .btn{font-family:var(--sans);font-size:14.5px;font-weight:600;padding:14px 26px;
+    border-radius:2px;cursor:pointer;text-decoration:none;display:inline-block;border:1px solid transparent;}
+  .btn-primary{background:var(--brass);color:var(--on-brass);}
+  .btn-primary:hover{background:var(--brass-light);}
+  .btn-ghost{border-color:var(--line);color:var(--ink);background:transparent;}
+  .btn-ghost:hover{border-color:var(--brass);}
+
+  .seal-stage{perspective:1100px;display:flex;justify-content:center;}
+  .seal-big{width:270px;height:270px;border-radius:50%;position:relative;transform-style:preserve-3d;
+    animation:tilt 10s ease-in-out infinite;}
+  @keyframes tilt{0%,100%{transform:rotateY(-10deg) rotateX(5deg);}50%{transform:rotateY(10deg) rotateX(-4deg);}}
+  .seal-ring{position:absolute;inset:0;border-radius:50%;border:1.5px solid var(--brass);}
+  .seal-ring.r2{inset:18px;border-color:var(--line);}
+  .seal-core{position:absolute;inset:40px;border-radius:50%;background:linear-gradient(145deg,var(--brass),var(--brass-light));
+    display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:600;
+    font-size:46px;color:var(--on-brass);box-shadow:0 30px 60px -20px rgba(0,0,0,0.35);}
+
+  section{padding:86px 0;}
+  .section-head{max-width:56ch;margin:0 0 48px;}
+  .section-head h2{font-family:var(--serif);font-weight:600;font-size:clamp(26px,3.4vw,36px);margin:0 0 14px;}
+  .section-head p{color:var(--muted);font-size:15.5px;line-height:1.6;margin:0;}
+
+  .about-grid{display:grid;grid-template-columns:0.8fr 1.2fr;gap:56px;align-items:start;}
+  @media (max-width:800px){.about-grid{grid-template-columns:1fr;}}
+  .portrait{aspect-ratio:3/4;border-radius:2px;background:linear-gradient(160deg,var(--surface),var(--line));
+    border:1px solid var(--line);display:flex;align-items:center;justify-content:center;
+    font-family:var(--serif);font-size:64px;color:var(--brass);}
+  .about-copy p{font-size:15.5px;line-height:1.75;color:var(--muted);margin:0 0 16px;}
+  .about-copy strong{color:var(--ink);}
+  .credentials{list-style:none;padding:0;margin:26px 0 0;border-top:1px solid var(--line);}
+  .credentials li{padding:13px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;font-size:14.5px;}
+  .credentials span:first-child{color:var(--muted);}
+
+  .practice-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);
+    border:1px solid var(--line);perspective:1000px;}
+  @media (max-width:860px){.practice-grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:560px){.practice-grid{grid-template-columns:1fr;}}
+  .pcard{background:var(--surface);padding:30px 26px;transition:transform 0.35s ease;transform-style:preserve-3d;}
+  .pcard:hover{transform:rotateX(4deg) rotateY(-4deg) translateY(-4px);}
+  .pcard h3{font-family:var(--serif);font-weight:600;font-size:19px;margin:0 0 10px;}
+  .pcard p{font-size:14px;line-height:1.6;color:var(--muted);margin:0;}
+
+  .consult{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .consult-grid{display:grid;grid-template-columns:0.9fr 1.1fr;gap:56px;}
+  @media (max-width:860px){.consult-grid{grid-template-columns:1fr;}}
+  .consult-points{list-style:none;padding:0;margin:26px 0 0;}
+  .consult-points li{padding:12px 0 12px 22px;position:relative;font-size:14.5px;color:var(--muted);border-top:1px solid var(--line);}
+  .consult-points li::before{content:"";position:absolute;left:0;top:19px;width:7px;height:7px;background:var(--brass);border-radius:50%;}
+
+  form.cform{display:grid;gap:16px;}
+  .field{display:flex;flex-direction:column;gap:7px;}
+  .field label{font-size:13px;color:var(--muted);}
+  .field input,.field select,.field textarea{font-family:var(--sans);font-size:15px;padding:12px 14px;
+    background:var(--bg);border:1px solid var(--line);border-radius:2px;color:var(--ink);width:100%;}
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--brass);outline:none;}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  @media (max-width:520px){.row2{grid-template-columns:1fr;}}
+  .cform .btn-primary{border:none;font-size:15px;padding:15px 26px;margin-top:4px;}
+  .note-err{color:#b5452f;font-size:13px;margin:-6px 0 0;}
+  .confirm{padding:36px;border:1px solid var(--line);background:var(--bg);text-align:left;}
+  .confirm h3{font-family:var(--serif);font-size:22px;margin:0 0 10px;}
+  .confirm p{color:var(--muted);font-size:15px;line-height:1.6;margin:0 0 20px;}
+
+  footer{padding:54px 0 calc(40px + env(safe-area-inset-bottom,0px));}
+  .foot-row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:24px;font-size:14px;color:var(--muted);}
+  .foot-brand{font-family:var(--serif);font-size:17px;color:var(--ink);margin-bottom:8px;}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script>
+const { useState, useEffect, useRef } = React;
+const h = React.createElement;
+
+function useReveal() {
+  const ref = useRef(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) { entry.target.classList.add('is-visible'); io.unobserve(entry.target); }
+      });
+    }, { threshold: 0.12 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  return ref;
+}
+
+function Reveal(props) {
+  const ref = useReveal();
+  return h('div', { ref, className: 'reveal' + (props.className ? ' ' + props.className : ''), id: props.id }, props.children);
+}
+
+const NAV = [
+  ['Home', '#top'], ['About', '#about'], ['Practice Areas', '#practice'],
+  ['Consultation', '#consultation'], ['Contact', '#contact']
+];
+
+function Header() {
+  const [open, setOpen] = useState(false);
+  return h('header', { className: 'site' }, [
+    h('div', { className: 'header-row', key: 'row' }, [
+      h('a', { href: '#top', className: 'brand', key: 'brand', style: { textDecoration: 'none' } }, [
+        h('div', { className: 'seal', key: 's' }, 'VSD'),
+        h('div', { className: 'brand-name', key: 'n' }, ['VSD Law Office', h('span', { className: 'sub', key: 'sub' }, 'ADVOCATES & LEGAL COUNSEL')])
+      ]),
+      h('nav', { className: 'links', key: 'nav' }, NAV.map(([label, href]) => h('a', { href, key: label }, label))),
+      h('button', { className: 'burger', key: 'burger', onClick: () => setOpen(!open), 'aria-label': 'Toggle menu' }, open ? '✕' : '☰')
+    ]),
+    h('div', { className: 'mobile-menu' + (open ? ' open' : ''), key: 'mm' },
+      NAV.map(([label, href]) => h('a', { href, key: label, onClick: () => setOpen(false) }, label)))
+  ]);
+}
+
+function Hero() {
+  return h('section', { className: 'hero', id: 'top' },
+    h('div', { className: 'wrap' },
+      h('div', { className: 'hero-grid' }, [
+        h('div', { key: 'text' }, [
+          h('p', { className: 'kicker', key: 'k' }, 'Chennai, Tamil Nadu'),
+          h('h1', { className: 'display', key: 'h' }, 'Counsel built on precedent, judgment and presence.'),
+          h('p', { className: 'lede', key: 'p' }, 'VSD Law Office represents individuals and businesses across Tamil Nadu in litigation, corporate, property and family law matters, with the discretion each case deserves.'),
+          h('div', { className: 'cta-row', key: 'cta' }, [
+            h('a', { href: '#consultation', className: 'btn btn-primary', key: 'c1' }, 'Book a consultation'),
+            h('a', { href: '#practice', className: 'btn btn-ghost', key: 'c2' }, 'View practice areas')
+          ])
+        ]),
+        h('div', { className: 'seal-stage', key: 'seal' },
+          h('div', { className: 'seal-big' }, [
+            h('div', { className: 'seal-ring', key: 'r1' }),
+            h('div', { className: 'seal-ring r2', key: 'r2' }),
+            h('div', { className: 'seal-core', key: 'core' }, 'VSD')
+          ])
+        )
+      ])
+    )
+  );
+}
+
+function About() {
+  return h(Reveal, { id: 'about' },
+    h('section', null,
+      h('div', { className: 'wrap' }, [
+        h('div', { className: 'section-head', key: 'head' }, [
+          h('h2', null, 'About the office'),
+        ]),
+        h('div', { className: 'about-grid', key: 'grid' }, [
+          h('div', { className: 'portrait', key: 'portrait' }, 'VSD'),
+          h('div', { className: 'about-copy', key: 'copy' }, [
+            h('p', { key: '1' }, [h('strong', null, 'Advocate V. S. Dhanraj'), ' founded VSD Law Office to give clients the attentiveness of an independent practice with the discipline of a larger firm. Every matter is handled personally, from the first consultation through final resolution.']),
+            h('p', { key: '2' }, 'The practice draws on experience across trial courts, tribunals and commercial negotiation, with a particular focus on clear communication — clients are told plainly what a case will likely cost, how long it may take, and what the realistic outcomes are.'),
+            h('ul', { className: 'credentials', key: 'cred' }, [
+              h('li', { key: 'a' }, [h('span', null, 'Enrolled with'), h('span', null, 'Bar Council of Tamil Nadu')]),
+              h('li', { key: 'b' }, [h('span', null, 'Practising since'), h('span', null, '2011')]),
+              h('li', { key: 'c' }, [h('span', null, 'Courts'), h('span', null, 'District & High Court')]),
+              h('li', { key: 'd' }, [h('span', null, 'Languages'), h('span', null, 'Tamil, English')])
+            ])
+          ])
+        ])
+      ])
+    )
+  );
+}
+
+const PRACTICE = [
+  ['Corporate & Commercial', 'Contracts, governance, and regulatory compliance for growing businesses.'],
+  ['Civil Litigation', 'Representation in disputes before trial and appellate courts.'],
+  ['Family Law', 'Divorce, custody and matrimonial matters handled with discretion.'],
+  ['Property & Real Estate', 'Title verification, transactions and tenancy disputes.'],
+  ['Intellectual Property', 'Trademark, copyright and licensing protection.'],
+  ['Criminal Defense', 'Defense counsel at every stage of criminal proceedings.']
+];
+
+function Practice() {
+  return h(Reveal, { id: 'practice' },
+    h('section', null,
+      h('div', { className: 'wrap' }, [
+        h('div', { className: 'section-head', key: 'head' },
+          h('h2', null, 'Practice areas')),
+        h('div', { className: 'practice-grid', key: 'grid' },
+          PRACTICE.map(([title, desc]) => h('div', { className: 'pcard', key: title }, [
+            h('h3', { key: 't' }, title),
+            h('p', { key: 'd' }, desc)
+          ])))
+      ])
+    )
+  );
+}
+
+function ConsultationForm() {
+  const [form, setForm] = useState({ name: '', email: '', phone: '', area: 'Corporate & Commercial', message: '' });
+  const [error, setError] = useState('');
+  const [sent, setSent] = useState(false);
+
+  function update(field, value) { setForm((f) => ({ ...f, [field]: value })); }
+
+  function submit(e) {
+    e.preventDefault();
+    if (!form.name.trim() || !form.email.trim() || !form.message.trim()) {
+      setError('Please fill in your name, email, and a short message.');
+      return;
+    }
+    setError('');
+    setSent(true);
+  }
+
+  if (sent) {
+    return h('div', { className: 'confirm' }, [
+      h('h3', { key: 'h' }, 'Request received'),
+      h('p', { key: 'p' }, `Thank you, ${form.name.split(' ')[0]}. We've received your request and will respond within one business day.`),
+      h('a', { href: '#consultation', className: 'btn btn-ghost', key: 'b', onClick: () => setSent(false) }, 'Submit another request')
+    ]);
+  }
+
+  return h('form', { className: 'cform', onSubmit: submit }, [
+    h('div', { className: 'row2', key: 'r1' }, [
+      h('div', { className: 'field', key: 'name' }, [
+        h('label', null, 'Full name'),
+        h('input', { type: 'text', value: form.name, onChange: (e) => update('name', e.target.value) })
+      ]),
+      h('div', { className: 'field', key: 'phone' }, [
+        h('label', null, 'Phone'),
+        h('input', { type: 'tel', value: form.phone, onChange: (e) => update('phone', e.target.value) })
+      ])
+    ]),
+    h('div', { className: 'field', key: 'email' }, [
+      h('label', null, 'Email'),
+      h('input', { type: 'email', value: form.email, onChange: (e) => update('email', e.target.value) })
+    ]),
+    h('div', { className: 'field', key: 'area' }, [
+      h('label', null, 'Practice area'),
+      h('select', { value: form.area, onChange: (e) => update('area', e.target.value) },
+        PRACTICE.map(([title]) => h('option', { key: title, value: title }, title)))
+    ]),
+    h('div', { className: 'field', key: 'message' }, [
+      h('label', null, 'Briefly describe your matter'),
+      h('textarea', { rows: 4, value: form.message, onChange: (e) => update('message', e.target.value) })
+    ]),
+    error ? h('p', { className: 'note-err', key: 'err' }, error) : null,
+    h('button', { type: 'submit', className: 'btn btn-primary', key: 'submit' }, 'Request consultation')
+  ]);
+}
+
+function Consultation() {
+  return h(Reveal, { id: 'consultation' },
+    h('section', { className: 'consult' },
+      h('div', { className: 'wrap' },
+        h('div', { className: 'consult-grid' }, [
+          h('div', { key: 'left' }, [
+            h('div', { className: 'section-head', key: 'head', style: { marginBottom: 0 } }, [
+              h('h2', null, 'Request a consultation'),
+              h('p', null, 'Tell us briefly about your matter. Initial consultations are confidential and typically scheduled within two business days.')
+            ]),
+            h('ul', { className: 'consult-points', key: 'points' }, [
+              h('li', { key: '1' }, 'Response within one business day'),
+              h('li', { key: '2' }, 'Confidential initial review'),
+              h('li', { key: '3' }, 'Clear estimate of cost and timeline')
+            ])
+          ]),
+          h('div', { key: 'right' }, h(ConsultationForm))
+        ])
+      )
+    )
+  );
+}
+
+function Footer() {
+  return h('footer', { id: 'contact' },
+    h('div', { className: 'wrap' }, [
+      h('hr', { className: 'rule', key: 'rule', style: { marginBottom: 32 } }),
+      h('div', { className: 'foot-row', key: 'row' }, [
+        h('div', { key: 'brand' }, [
+          h('div', { className: 'foot-brand', key: 'b' }, 'VSD Law Office'),
+          h('div', { key: 'addr' }, 'No. 24, Law Chambers Road, Chennai, Tamil Nadu'),
+          h('div', { key: 'contact' }, 'contact@vsdlawoffice.in · +91 00000 00000')
+        ]),
+        h('div', { key: 'copy' }, `© ${new Date().getFullYear()} VSD Law Office. All rights reserved.`)
+      ])
+    ])
+  );
+}
+
+function App() {
+  return h(React.Fragment, null, [
+    h(Header, { key: 'header' }),
+    h(Hero, { key: 'hero' }),
+    h(About, { key: 'about' }),
+    h(Practice, { key: 'practice' }),
+    h(Consultation, { key: 'consultation' }),
+    h(Footer, { key: 'footer' })
+  ]);
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(h(App));
+</script>
+</body>
+</html>
