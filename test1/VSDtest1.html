@@ -182,16 +182,7 @@ function Header() {
   return h('header', { className: 'site' }, [
     h('div', { className: 'header-row', key: 'row' }, [
       h('a', { href: '#top', className: 'brand', key: 'brand', style: { textDecoration: 'none' } }, [
-        h('div', { className: 'seal', key: 's' }, h('img', {
-        className: 'seal-img',
-        key: 's',
-        src: '/images/vsd-logo-80.png', // Fallback image
-        srcSet: '/images/vsd-logo-40.png 40w, /images/vsd-logo-80.png 80w, /images/vsd-logo-160.png 160w',
-        sizes: '(max-width: 600px) 40px, 56px',
-        alt: 'VSD Law Office Seal',
-        loading: 'eager',
-        style: { width: '100%', maxWidth: '56px', height: 'auto', objectFit: 'contain' }
-      })),
+        h('div', { className: 'seal', key: 's' }, 'VSD'),
         h('div', { className: 'brand-name', key: 'n' }, ['VSD Law Office', h('span', { className: 'sub', key: 'sub' }, 'ADVOCATES & LEGAL COUNSEL')])
       ]),
       h('nav', { className: 'links', key: 'nav' }, NAV.map(([label, href]) => h('a', { href, key: label }, label))),
@@ -235,7 +226,16 @@ function About() {
           h('h2', null, 'About the VSD Law office'),
         ]),
         h('div', { className: 'about-grid', key: 'grid' }, [
-          h('div', { className: 'portrait', key: 'portrait' }, 'VSD'),
+          h('div', { className: 'portrait', key: 'portrait' }, h('img', {
+        className: 'proile-img',
+        key: 's',
+        src: '/images/adv-profile.jpg', // Fallback image
+        srcSet: '/images/adv-profile.jpg 40w, /images/adv-profile.jpg 80w, /images/adv-profile.jpg 160w',
+        sizes: '(max-width: 600px) 40px, 56px',
+        alt: 'VSD Law Office Seal',
+        loading: 'eager',
+        style: { width: '100%', maxWidth: '56px', height: 'auto', objectFit: 'contain' }
+      })),
           h('div', { className: 'about-copy', key: 'copy' }, [
             h('p', { key: '1' }, [h('strong', null, 'Advocate V. Sumithra Devi'), ' founded VSD Law Office to give clients the attentiveness of an independent practice with the discipline of a larger firm. Every matter is handled personally, from the first consultation through final resolution.']),
             h('p', { key: '2' }, 'The practice draws on experience across trial courts, tribunals and commercial negotiation, with a particular focus on clear communication — clients are told plainly what a case will likely cost, how long it may take, and what the realistic outcomes are.'),
