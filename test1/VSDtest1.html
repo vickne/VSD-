@@ -229,19 +229,20 @@ function About() {
           h('div', { className: 'portrait', key: 'portrait' }, h('img', {
         className: 'proile-img',
         key: 's',
-        src: '/images/adv-profile.jpg', // Fallback image
-        srcSet: '/images/adv-profile.jpg 40w, /images/adv-profile.jpg 80w, /images/adv-profile.jpg 160w',
+        src: '/test1/images/adv-profile.jpg', // Fallback image
+        srcSet: '/test1/images/adv-profile.jpg 40w, /test1/images/adv-profile.jpg 80w, /test1/images/adv-profile.jpg 160w',
         sizes: '(max-width: 600px) 40px, 56px',
         alt: 'VSD Law Office Seal',
         loading: 'eager',
-        style: { width: '100%', maxWidth: '56px', height: 'auto', objectFit: 'contain' }
+        style: { width: '100%', maxWidth: '300px', height: 'auto', objectFit: 'contain' }
       })),
           h('div', { className: 'about-copy', key: 'copy' }, [
-            h('p', { key: '1' }, [h('strong', null, 'Advocate V. Sumithra Devi'), ' founded VSD Law Office to give clients the attentiveness of an independent practice with the discipline of a larger firm. Every matter is handled personally, from the first consultation through final resolution.']),
-            h('p', { key: '2' }, 'The practice draws on experience across trial courts, tribunals and commercial negotiation, with a particular focus on clear communication — clients are told plainly what a case will likely cost, how long it may take, and what the realistic outcomes are.'),
+            h('p', { key: '1' }, [h('strong', null, 'Advocate V. Sumithra Devi'), 'is a legal practice based in Sivagangai, Tamil Nadu. The chamber handles litigation, dispute resolution, and non-litigation advisory across trial courts, appellate forums, and statutory tribunals in Tamil Nadu. ']),
+            h('p', { key: '2' }, 'Our team of advocates appears regularly before the Madurai High Court, District and Sessions Courts, Family Courts, Consumer Commissions, and Revenue Authorities. Every matter is handled with structured case preparation, clear documentation, and adherence to procedural timelines'),
             h('ul', { className: 'credentials', key: 'cred' }, [
               h('li', { key: 'a' }, [h('span', null, 'Enrolled with'), h('span', null, 'Bar Council of Tamil Nadu')]),
-              h('li', { key: 'b' }, [h('span', null, 'Practising since'), h('span', null, '2011')]),
+              h('li', { key: 'a' }, [h('span', null, 'Enrolled No'), h('span', null, ' 337/2020')]),
+              h('li', { key: 'b' }, [h('span', null, 'Practising since'), h('span', null, '2020')]),
               h('li', { key: 'c' }, [h('span', null, 'Courts'), h('span', null, 'District & High Court')]),
               h('li', { key: 'd' }, [h('span', null, 'Languages'), h('span', null, 'Tamil, English')])
             ])
@@ -361,8 +362,8 @@ function Footer() {
       h('div', { className: 'foot-row', key: 'row' }, [
         h('div', { key: 'brand' }, [
           h('div', { className: 'foot-brand', key: 'b' }, 'VSD Law Office'),
-          h('div', { key: 'addr' }, 'No. 24, Law Chambers Road, Chennai, Tamil Nadu'),
-          h('div', { key: 'contact' }, 'contact@vsdlawoffice.in · +91 7695821620')
+          h('div', { key: 'addr' }, '2nd Floor, Maybell Women’s Fashion, Thirupathur Road, Madurai mukku, Sivagangai, Tamil Nadu,India-630561'),
+          h('div', { key: 'contact' }, 'Sumithra2610@gmail.com · +91 7695821620')
         ]),
         h('div', { key: 'copy' }, `© ${new Date().getFullYear()} VSD Law Office. All rights reserved.`)
       ])
